@@ -41,9 +41,10 @@ def create_game():
     cols = data.get('cols', 4)
     player_names = data.get('player_names', ['Player 1'])
     player_types = data.get('player_types', ['Human'])
+    player_colors = data.get('player_colors', ['blue'])
 
     try:
-        result = mcp.create_game(rows, cols, player_names, player_types)
+        result = mcp.create_game(rows, cols, player_names, player_types, player_colors)
         if 'game_id' in result:
             current_game_id = result['game_id']
             return jsonify({

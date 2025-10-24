@@ -48,10 +48,13 @@ class MCPClient:
             return {"games": [], "total_games": 0}
 
     def create_game(self, rows: int, cols: int, player_names: List[str],
-                   player_types: Optional[List[str]] = None) -> Dict[str, Any]:
+                   player_types: Optional[List[str]] = None,
+                   player_colors: Optional[List[str]] = None) -> Dict[str, Any]:
         """Create a new memory game"""
         if player_types is None:
             player_types = ['Human'] * len(player_names)
+        if player_colors is None:
+            player_colors = ['blue', 'purple', 'green'][:len(player_names)]
 
         # Validate inputs
         if rows < 2 or rows > 10:
@@ -62,13 +65,16 @@ class MCPClient:
             raise ValueError("Total number of cards must be even")
         if len(player_names) != len(player_types):
             raise ValueError("Number of player names must match number of player types")
+        if len(player_names) != len(player_colors):
+            raise ValueError("Number of player names must match number of player colors")
 
         if self.use_mcp_bridge:
             return self._call_mcp_tool("create_game", {
                 "rows": rows,
                 "cols": cols,
                 "player_names": player_names,
-                "player_types": player_types
+                "player_types": player_types,
+                "player_colors": player_colors
             })
         else:
             # Mock implementation with actual game logic
@@ -76,7 +82,7 @@ class MCPClient:
             from memory_game_logic import MemoryGame
 
             game_id = str(uuid.uuid4())
-            game = MemoryGame(game_id, rows, cols, player_names, player_types)
+            game = MemoryGame(game_id, rows, cols, player_names, player_types, player_colors)
 
             # Store in global games dict
             from memory_game_logic import games

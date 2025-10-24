@@ -14,14 +14,19 @@ class MemoryGame:
     """Represents a memory matching game instance"""
 
     def __init__(self, game_id: str, rows: int, cols: int,
-                 player_names: List[str], player_types: List[str]):
+                 player_names: List[str], player_types: List[str],
+                 player_colors: List[str] = None):
         """Initialize a new memory game"""
         self.game_id = game_id
         self.rows = rows
         self.cols = cols
+
+        if player_colors is None:
+            player_colors = ['blue', 'purple', 'green'][:len(player_names)]
+
         self.players = [
-            {"name": name, "type": ptype, "score": 0}
-            for name, ptype in zip(player_names, player_types)
+            {"name": name, "type": ptype, "color": color, "score": 0}
+            for name, ptype, color in zip(player_names, player_types, player_colors)
         ]
         self.current_player = 0
         self.status = "active"
