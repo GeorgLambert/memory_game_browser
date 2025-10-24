@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Memory Game</h1>
+
+        <!-- Game Setup Section -->
+        <div id="setup-section" class="section">
+            <h2>New Game Setup</h2>
+            <form id="game-setup-form">
+                <div class="form-group">
+                    <label for="rows">Rows (2-10):</label>
+                    <input type="number" id="rows" name="rows" min="2" max="10" value="4">
+                </div>
+
+                <div class="form-group">
+                    <label for="cols">Columns (2-10):</label>
+                    <input type="number" id="cols" name="cols" min="2" max="10" value="4">
+                </div>
+
+                <div class="form-group">
+                    <label for="player-name">Player Name:</label>
+                    <input type="text" id="player-name" name="player-name" value="Player 1">
+                </div>
+
+                <div class="form-group">
+                    <label for="player-type">Player Type:</label>
+                    <select id="player-type" name="player-type">
+                        <option value="Human">Human</option>
+                        <option value="AI Random">AI Random</option>
+                        <option value="AI Memory">AI Memory</option>
+                        <option value="AI Champion">AI Champion</option>
+                        <option value="AI Gemini">AI Gemini</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Start New Game</button>
+            </form>
+        </div>
+
+        <!-- Game Board Section -->
+        <div id="game-section" class="section hidden">
+            <div id="game-info">
+                <div id="current-player" class="info-box">Current Player: <span id="player-name-display"></span></div>
+                <div id="score-board" class="info-box">
+                    <h3>Scores:</h3>
+                    <div id="scores"></div>
+                </div>
+            </div>
+
+            <div id="game-board"></div>
+
+            <div class="game-controls">
+                <button id="new-game-btn" class="btn btn-secondary">New Game</button>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
+
